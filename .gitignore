@@ -1,0 +1,29 @@
+__pycache__/
+*.pyc
+.idea/
+.codex/
+# 虚拟环境与工具产物（uv / venv 各平台本地生成，不入库）
+.venv/
+.DS_Store
+# 敏感配置与用户数据不入库
+config.ini
+auth.json
+game_saves.bin
+api_saves/
+# 会话清单（对局跨重启持久化）
+api_sessions/
+# 联机房间清单与存档
+api_rooms/
+api_room_saves/
+# 运行日志和本地数据
+*.log
+*.db
+*.db-wal
+*.db-shm
+# 打包产物
+dist/
+build/
+*.7z
+# 测试产物
+ceshi/
+*.log.*

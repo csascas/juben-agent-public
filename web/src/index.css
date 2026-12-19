@@ -1,0 +1,589 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   Design tokens —— 夜色推理 / 沉浸剧场
+   深色沉浸为主，浅色樱花工作区为辅
+   ============================================================ */
+
+:root {
+  --background: #fff8fa;
+  --foreground: #3d3035;
+
+  --card: #ffffff;
+  --card-foreground: #3d3035;
+
+  --popover: #ffffff;
+  --popover-foreground: #3d3035;
+
+  --sidebar: #fbe9ee;
+  --sidebar-foreground: #4a3a40;
+
+  --surface-soft: #fff3f6;
+  --muted: #fff3f6;
+  --muted-foreground: #826b74;
+
+  --border: #e6b8c1;
+  --input: #e9c6cd;
+  --ring: #e7a0af;
+
+  --primary: #e7a0af;
+  --primary-hover: #dd899c;
+  --primary-press: #d47c90;
+  --primary-foreground: #3a2028;
+
+  --accent: #985b6e;
+  --accent-foreground: #ffffff;
+
+  --success: #2f9d6c;
+  --warning: #b57d17;
+  --danger: #c94f68;
+  --info: #3b7fd4;
+
+  --shadow-overlay: 0 18px 48px -12px rgb(61 48 53 / 0.24);
+}
+
+.dark {
+  --background: #0f1117;
+  --foreground: #e6e8f0;
+
+  --card: #171a23;
+  --card-foreground: #e6e8f0;
+
+  --popover: #1f2330;
+  --popover-foreground: #e6e8f0;
+
+  --sidebar: #13161e;
+  --sidebar-foreground: #c8cddb;
+
+  --surface-soft: #1b1f2a;
+  --muted: #1b1f2a;
+  --muted-foreground: #9aa1b5;
+
+  --border: #2a2f3e;
+  --input: #333949;
+  --ring: #e7a0af;
+
+  --primary: #e7a0af;
+  --primary-hover: #dd899c;
+  --primary-press: #d47c90;
+  --primary-foreground: #2a1519;
+
+  --accent: #c98a9e;
+  --accent-foreground: #1a1013;
+
+  --success: #4fbf8b;
+  --warning: #e8b04b;
+  --danger: #e06a83;
+  --info: #5b9cf5;
+
+  --shadow-overlay: 0 18px 48px -12px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-surface-soft: var(--surface-soft);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-press: var(--primary-press);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  --font-sans: "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC",
+    "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+
+  --text-display: 1.75rem;
+  --text-display--line-height: 2.25rem;
+  --text-display--font-weight: 700;
+  --text-h1: 1.375rem;
+  --text-h1--line-height: 1.875rem;
+  --text-h1--font-weight: 600;
+  --text-h2: 1.0625rem;
+  --text-h2--line-height: 1.625rem;
+  --text-h2--font-weight: 600;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.5rem;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.125rem;
+  --text-mono: 0.8125rem;
+  --text-mono--line-height: 1.25rem;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-overlay: 16px;
+
+  --shadow-overlay: var(--shadow-overlay);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-fade-in: fade-in 180ms var(--ease-out-soft);
+  --animate-rise: rise 180ms var(--ease-out-soft);
+  --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
+  --animate-sheet-in: sheet-in 200ms var(--ease-out-soft);
+  --animate-compaction-sweep: compaction-sweep 1.5s linear infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes compaction-sweep {
+  from { background-position: 220% 50%; }
+  to { background-position: -120% 50%; }
+}
+
+/* 压缩进行中：文字上的高光从左往右扫过 */
+.compaction-sweep {
+  background-image: linear-gradient(
+    90deg,
+    var(--muted-foreground) 0%,
+    var(--foreground) 45%,
+    var(--muted-foreground) 90%
+  );
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: var(--animate-compaction-sweep);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 40%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border: 3px solid transparent;
+    background-clip: content-box;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in oklab, var(--muted-foreground) 55%, transparent);
+    background-clip: content-box;
+  }
+}
+
+@utility scroll-thin {
+  scrollbar-width: thin;
+}
+
+/* ============================================================
+   Markdown 正文排版（剧本 / 线索 / 笔记）
+   ============================================================ */
+
+.markdown-body {
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: var(--card-foreground);
+  overflow-wrap: anywhere;
+}
+
+.markdown-body > *:first-child {
+  margin-top: 0;
+}
+
+.markdown-body > *:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 1.5em 0 0.6em;
+  color: var(--foreground);
+}
+
+.markdown-body h1 { font-size: 1.25rem; }
+.markdown-body h2 { font-size: 1.0625rem; }
+.markdown-body h3 { font-size: 0.9375rem; }
+.markdown-body h4 { font-size: 0.875rem; }
+
+.markdown-body p {
+  margin: 0.75em 0;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0.75em 0;
+  padding-left: 1.4em;
+}
+
+.markdown-body ul { list-style: disc; }
+.markdown-body ol { list-style: decimal; }
+
+.markdown-body li {
+  margin: 0.25em 0;
+}
+
+.markdown-body li::marker {
+  color: var(--muted-foreground);
+}
+
+.markdown-body blockquote {
+  margin: 1em 0;
+  padding: 0.25em 0 0.25em 1em;
+  border-left: 2px solid var(--primary);
+  color: var(--muted-foreground);
+}
+
+.markdown-body hr {
+  margin: 1.5em 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.markdown-body a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.markdown-body code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  background-color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.1em 0.35em;
+}
+
+.markdown-body pre {
+  margin: 1em 0;
+  padding: 0.9em 1em;
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow-x: auto;
+}
+
+.markdown-body pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.markdown-table-wrap {
+  max-width: 100%;
+  margin: 1em 0;
+  overflow-x: auto;
+}
+
+.markdown-body table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid var(--border);
+  padding: 0.45em 0.7em;
+  text-align: left;
+}
+
+.markdown-body th {
+  background-color: var(--surface-soft);
+  font-weight: 600;
+}
+
+.markdown-body img {
+  max-width: 100%;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+}
+
+.markdown-body .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4rem 0;
+}
+
+.markdown-body strong {
+  font-weight: 650;
+  color: var(--foreground);
+}
+
+.markdown-body u,
+.markdown-body ins,
+.markdown-body .juben-tex-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.18em;
+  text-decoration-skip-ink: auto;
+}
+
+@keyframes chat-jump-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 55%, transparent);
+    border-color: var(--primary);
+  }
+  45% {
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 28%, transparent);
+    border-color: var(--primary);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.chat-message-jump-highlight .chat-message-bubble {
+  animation: chat-jump-pulse 1.6s ease-out;
+}
+
+/* ============================================================
+   划词高亮（已知线索）
+   ============================================================ */
+
+.juben-highlight {
+  background-color: #ffe066;
+  color: #3d3035;
+  border-radius: 3px;
+  padding: 0 1px;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ============================================================
+   讨论气泡：按 player_id 固定映射 10 个低饱和色系
+   ============================================================ */
+
+.chat-message[data-player-tone="0"] {
+  --chat-bubble-bg: #fff1f3;
+  --chat-bubble-border: #edc9d1;
+  --chat-avatar-bg: #f8dde4;
+  --chat-avatar-border: #eabcc5;
+  --chat-avatar-fg: #995465;
+}
+.chat-message[data-player-tone="1"] {
+  --chat-bubble-bg: #fff3f0;
+  --chat-bubble-border: #efd0c8;
+  --chat-avatar-bg: #f9dfd8;
+  --chat-avatar-border: #e8c4ba;
+  --chat-avatar-fg: #9a5b4c;
+}
+.chat-message[data-player-tone="2"] {
+  --chat-bubble-bg: #fff8e8;
+  --chat-bubble-border: #eedcae;
+  --chat-avatar-bg: #f8e9c9;
+  --chat-avatar-border: #e4cf9a;
+  --chat-avatar-fg: #856728;
+}
+.chat-message[data-player-tone="3"] {
+  --chat-bubble-bg: #eef8ee;
+  --chat-bubble-border: #c9e0ca;
+  --chat-avatar-bg: #def0df;
+  --chat-avatar-border: #b9d7bc;
+  --chat-avatar-fg: #4f7754;
+}
+.chat-message[data-player-tone="4"] {
+  --chat-bubble-bg: #ebf8f6;
+  --chat-bubble-border: #bfddd8;
+  --chat-avatar-bg: #d9efeb;
+  --chat-avatar-border: #afd5cf;
+  --chat-avatar-fg: #3f756e;
+}
+.chat-message[data-player-tone="5"] {
+  --chat-bubble-bg: #edf5ff;
+  --chat-bubble-border: #c4d8ee;
+  --chat-avatar-bg: #dae9f9;
+  --chat-avatar-border: #b4cfe8;
+  --chat-avatar-fg: #456f9b;
+}
+.chat-message[data-player-tone="6"] {
+  --chat-bubble-bg: #f3f1ff;
+  --chat-bubble-border: #d2cef0;
+  --chat-avatar-bg: #e4e0f8;
+  --chat-avatar-border: #c5c0e8;
+  --chat-avatar-fg: #655f9e;
+}
+.chat-message[data-player-tone="7"] {
+  --chat-bubble-bg: #fbf0fb;
+  --chat-bubble-border: #e2c8e8;
+  --chat-avatar-bg: #f0dff4;
+  --chat-avatar-border: #dcbde2;
+  --chat-avatar-fg: #885891;
+}
+.chat-message[data-player-tone="8"] {
+  --chat-bubble-bg: #f1f4f8;
+  --chat-bubble-border: #cbd4df;
+  --chat-avatar-bg: #e1e7ef;
+  --chat-avatar-border: #c0cad7;
+  --chat-avatar-fg: #59697d;
+}
+.chat-message[data-player-tone="9"] {
+  --chat-bubble-bg: #f4f8e9;
+  --chat-bubble-border: #d5e2b9;
+  --chat-avatar-bg: #e5efd3;
+  --chat-avatar-border: #c9dca7;
+  --chat-avatar-fg: #647b3d;
+}
+
+.chat-message[data-player-tone] .chat-message-bubble {
+  background-color: var(--chat-bubble-bg);
+  border-color: var(--chat-bubble-border);
+}
+
+.chat-message[data-player-tone] .chat-message-avatar {
+  background-color: var(--chat-avatar-bg);
+  border-color: var(--chat-avatar-border);
+  color: var(--chat-avatar-fg);
+}
+
+.dark .chat-message[data-player-tone="0"] {
+  --chat-bubble-bg: #342429;
+  --chat-bubble-border: #60434b;
+  --chat-avatar-bg: #462d34;
+  --chat-avatar-border: #704b55;
+  --chat-avatar-fg: #f0b3c0;
+}
+.dark .chat-message[data-player-tone="1"] {
+  --chat-bubble-bg: #342824;
+  --chat-bubble-border: #634c44;
+  --chat-avatar-bg: #48342e;
+  --chat-avatar-border: #72584e;
+  --chat-avatar-fg: #efb5a3;
+}
+.dark .chat-message[data-player-tone="2"] {
+  --chat-bubble-bg: #332e20;
+  --chat-bubble-border: #62583b;
+  --chat-avatar-bg: #473f2a;
+  --chat-avatar-border: #716545;
+  --chat-avatar-fg: #e7ca7c;
+}
+.dark .chat-message[data-player-tone="3"] {
+  --chat-bubble-bg: #243226;
+  --chat-bubble-border: #435c45;
+  --chat-avatar-bg: #2d432f;
+  --chat-avatar-border: #526e54;
+  --chat-avatar-fg: #9fd0a4;
+}
+.dark .chat-message[data-player-tone="4"] {
+  --chat-bubble-bg: #223230;
+  --chat-bubble-border: #3f5d58;
+  --chat-avatar-bg: #2b4541;
+  --chat-avatar-border: #4c706a;
+  --chat-avatar-fg: #94d0c6;
+}
+.dark .chat-message[data-player-tone="5"] {
+  --chat-bubble-bg: #232d38;
+  --chat-bubble-border: #40566e;
+  --chat-avatar-bg: #2b3b4c;
+  --chat-avatar-border: #526c87;
+  --chat-avatar-fg: #9ec4eb;
+}
+.dark .chat-message[data-player-tone="6"] {
+  --chat-bubble-bg: #2b2938;
+  --chat-bubble-border: #514d70;
+  --chat-avatar-bg: #383549;
+  --chat-avatar-border: #625d86;
+  --chat-avatar-fg: #bcb6ef;
+}
+.dark .chat-message[data-player-tone="7"] {
+  --chat-bubble-bg: #342634;
+  --chat-bubble-border: #604660;
+  --chat-avatar-bg: #49324a;
+  --chat-avatar-border: #735573;
+  --chat-avatar-fg: #e2ace8;
+}
+.dark .chat-message[data-player-tone="8"] {
+  --chat-bubble-bg: #262c35;
+  --chat-bubble-border: #465365;
+  --chat-avatar-bg: #303947;
+  --chat-avatar-border: #52627a;
+  --chat-avatar-fg: #aab9cd;
+}
+.dark .chat-message[data-player-tone="9"] {
+  --chat-bubble-bg: #2b3223;
+  --chat-bubble-border: #556442;
+  --chat-avatar-bg: #39452d;
+  --chat-avatar-border: #62754b;
+  --chat-avatar-fg: #b9d18c;
+}
+
+.markdown-streaming .markdown-body > :last-child::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background-color: var(--accent);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

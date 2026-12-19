@@ -1,0 +1,6 @@
+# DeepSeek 智能对话助手依赖
+openai>=2.0
+fastapi>=0.115,<1.0
+uvicorn>=0.30,<1.0
+httpx>=0.27
+Pillow>=12.2

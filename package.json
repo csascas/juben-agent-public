@@ -1,0 +1,22 @@
+{
+  "name": "juben-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "剧本杀主持人助手：React + FastAPI 网页应用",
+  "packageManager": "pnpm@10.13.1",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "init:auth": "node scripts/init-auth.mjs",
+    "dev:api": "node scripts/py.mjs -m deepseek_app.server --reload --no-browser --no-port-fallback",
+    "dev:web": "pnpm --dir web dev",
+    "start": "node scripts/start.mjs",
+    "start:web": "node scripts/start.mjs",
+    "start:api": "node scripts/py.mjs -m deepseek_app.server --no-browser --no-port-fallback",
+    "build": "pnpm --dir web build",
+    "typecheck": "pnpm --dir web typecheck",
+    "test": "node scripts/py.mjs -m unittest discover -s tests"
+  }
+}

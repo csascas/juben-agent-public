@@ -1,0 +1,17 @@
+[project]
+name = "juben-agent"
+version = "0.1.0"
+description = "剧本杀主持人助手：React + FastAPI 网页应用"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=2.0",
+    "fastapi>=0.115,<1.0",
+    "uvicorn>=0.30,<1.0",
+    "httpx>=0.27",
+    "Pillow>=12.2",
+]
+
+# 说明：
+# - 依赖与 requirements.txt 保持一致，改一处记得改另一处。
+# - 这里不写 [build-system]：本仓库不是要发布/安装的包，uv 只装依赖，
+#   不会去 build/install 项目本身。

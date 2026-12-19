@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>退出登录 · 剧本杀主持人助手</title>
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("juben-theme");
+        var theme = stored === "light" || stored === "dark" ? stored : "dark";
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {}
+    }());
+  </script>
+  <style>
+    :root {
+      --background: #fff8fa;
+      --foreground: #3d3035;
+      --card: #ffffff;
+      --muted-foreground: #826b74;
+      --border: #e6b8c1;
+      --ring: #e7a0af;
+      --primary: #e7a0af;
+      --primary-hover: #dd899c;
+      --primary-press: #d47c90;
+      --primary-foreground: #3a2028;
+      --accent: #985b6e;
+      --shadow-overlay: 0 18px 48px -12px rgb(61 48 53 / 0.24);
+      --font-sans: "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC",
+        "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .dark {
+      --background: #0f1117;
+      --foreground: #e6e8f0;
+      --card: #171a23;
+      --muted-foreground: #9aa1b5;
+      --border: #2a2f3e;
+      --ring: #e7a0af;
+      --primary: #e7a0af;
+      --primary-hover: #dd899c;
+      --primary-press: #d47c90;
+      --primary-foreground: #2a1519;
+      --accent: #c98a9e;
+      --shadow-overlay: 0 18px 48px -12px rgb(0 0 0 / 0.6);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(1100px 520px at 12% -12%,
+          color-mix(in oklab, var(--primary) 16%, transparent), transparent 62%),
+        radial-gradient(760px 420px at 108% 112%,
+          color-mix(in oklab, var(--accent) 12%, transparent), transparent 60%);
+      background-attachment: fixed;
+    }
+
+    .card {
+      width: min(100%, 400px);
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background-color: var(--card);
+      box-shadow: var(--shadow-overlay);
+      animation: rise 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      flex: none;
+      border-radius: 12px;
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .brand-mark svg { width: 22px; height: 22px; }
+
+    h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .intro {
+      margin: 0 0 4px;
+      color: var(--muted-foreground);
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    button, .link-button {
+      width: 100%;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 180ms, border-color 180ms, color 180ms;
+    }
+
+    button[type="submit"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    button[type="submit"]:hover { background-color: var(--primary-hover); }
+    button[type="submit"]:active { background-color: var(--primary-press); }
+
+    .link-button {
+      border: 1px solid var(--border);
+      background-color: transparent;
+      color: var(--foreground);
+    }
+
+    .link-button:hover { border-color: var(--accent); }
+
+    svg { width: 16px; height: 16px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z" />
+          <path d="M19 18v3H6.5A2.5 2.5 0 0 1 4 18.5" />
+          <path d="M9 8h6M9 11.5h4" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <h1>退出登录</h1>
+        <p class="brand-sub">DeepSeek · 本地运行</p>
+      </span>
+    </div>
+
+    <p class="intro">退出后需要重新输入账号和密码才能访问。进行中的对局与笔记已保存在本地，不会丢失。</p>
+
+    <div class="actions">
+      <form method="post" action="/api/v1/auth/logout">
+        <button type="submit" style="width:100%">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 7l-5 5 5 5" />
+            <path d="M9 12h12" />
+            <path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3" />
+          </svg>
+          确认退出
+        </button>
+      </form>
+      <a class="link-button" href="/">返回对局</a>
+    </div>
+  </main>
+</body>
+</html>

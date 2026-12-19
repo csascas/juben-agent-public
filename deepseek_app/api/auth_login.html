@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>登录 · 剧本杀主持人助手</title>
+  <script>
+    // 与前端同一套主题键，首帧前定色，避免闪烁
+    (function () {
+      try {
+        var stored = localStorage.getItem("juben-theme");
+        var theme = stored === "light" || stored === "dark" ? stored : "dark";
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {}
+    }());
+  </script>
+  <style>
+    /* 设计 token 与 web/src/index.css 保持一致 */
+    :root {
+      --background: #fff8fa;
+      --foreground: #3d3035;
+      --card: #ffffff;
+      --surface-soft: #fff3f6;
+      --muted-foreground: #826b74;
+      --border: #e6b8c1;
+      --input: #e9c6cd;
+      --ring: #e7a0af;
+      --primary: #e7a0af;
+      --primary-hover: #dd899c;
+      --primary-press: #d47c90;
+      --primary-foreground: #3a2028;
+      --accent: #985b6e;
+      --danger: #c94f68;
+      --shadow-overlay: 0 18px 48px -12px rgb(61 48 53 / 0.24);
+      --font-sans: "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC",
+        "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    .dark {
+      --background: #0f1117;
+      --foreground: #e6e8f0;
+      --card: #171a23;
+      --surface-soft: #1b1f2a;
+      --muted-foreground: #9aa1b5;
+      --border: #2a2f3e;
+      --input: #333949;
+      --ring: #e7a0af;
+      --primary: #e7a0af;
+      --primary-hover: #dd899c;
+      --primary-press: #d47c90;
+      --primary-foreground: #2a1519;
+      --accent: #c98a9e;
+      --danger: #e06a83;
+      --shadow-overlay: 0 18px 48px -12px rgb(0 0 0 / 0.6);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(1100px 520px at 12% -12%,
+          color-mix(in oklab, var(--primary) 16%, transparent), transparent 62%),
+        radial-gradient(760px 420px at 108% 112%,
+          color-mix(in oklab, var(--accent) 12%, transparent), transparent 60%);
+      background-attachment: fixed;
+    }
+
+    ::selection {
+      background-color: color-mix(in oklab, var(--primary) 40%, transparent);
+    }
+
+    .card {
+      width: min(100%, 400px);
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background-color: var(--card);
+      box-shadow: var(--shadow-overlay);
+      animation: rise 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      flex: none;
+      border-radius: 12px;
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .brand-mark svg { width: 22px; height: 22px; }
+
+    .brand-text { min-width: 0; }
+
+    h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .intro {
+      margin: 0 0 20px;
+      font-size: 13px;
+      color: var(--muted-foreground);
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 6px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--muted-foreground);
+    }
+
+    .field { position: relative; }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border: 1px solid var(--input);
+      border-radius: 8px;
+      background-color: var(--background);
+      color: var(--foreground);
+      font: inherit;
+      transition: border-color 180ms, box-shadow 180ms;
+    }
+
+    input[type="password"] { padding-right: 44px; }
+
+    input::placeholder { color: var(--muted-foreground); }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent);
+    }
+
+    .reveal {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      transition: color 180ms, background-color 180ms;
+    }
+
+    .reveal:hover {
+      color: var(--foreground);
+      background-color: color-mix(in oklab, var(--muted-foreground) 16%, transparent);
+    }
+
+    .reveal svg { width: 16px; height: 16px; }
+
+    button[type="submit"] {
+      width: 100%;
+      height: 44px;
+      margin-top: 24px;
+      border: 0;
+      border-radius: 8px;
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 180ms, opacity 180ms;
+    }
+
+    button[type="submit"]:hover:not(:disabled) { background-color: var(--primary-hover); }
+    button[type="submit"]:active:not(:disabled) { background-color: var(--primary-press); }
+    button[type="submit"]:disabled { opacity: 0.55; cursor: progress; }
+
+    button[type="submit"] svg { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; }
+
+    .error {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 14px 0 0;
+      padding: 10px 12px;
+      border: 1px solid color-mix(in oklab, var(--danger) 45%, transparent);
+      border-radius: 8px;
+      background-color: color-mix(in oklab, var(--danger) 12%, transparent);
+      color: var(--danger);
+      font-size: 13px;
+    }
+
+    .error svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
+
+    .foot {
+      margin: 22px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .theme-toggle {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background-color: var(--card);
+      color: var(--muted-foreground);
+      cursor: pointer;
+      transition: color 180ms, border-color 180ms;
+    }
+
+    .theme-toggle:hover { color: var(--foreground); }
+
+    .theme-toggle svg { width: 17px; height: 17px; }
+
+    .dark .icon-sun, :not(.dark) .icon-moon { display: none; }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换深浅色">
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+    </svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </svg>
+  </button>
+
+  <main class="card">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z" />
+          <path d="M19 18v3H6.5A2.5 2.5 0 0 1 4 18.5" />
+          <path d="M9 8h6M9 11.5h4" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <h1>剧本杀主持人助手</h1>
+        <p class="brand-sub">DeepSeek · 本地运行</p>
+      </span>
+    </div>
+
+    <p class="intro">登录后继续你的对局。每个账号只能看到自己创建的对局。</p>
+
+    <form method="post" action="/api/v1/auth/login" novalidate>
+      <input id="next" name="next" type="hidden" value="">
+
+      <label for="username">账号</label>
+      <div class="field">
+        <input id="username" name="username" type="text" autocomplete="username"
+               placeholder="请输入账号" required autofocus>
+      </div>
+
+      <label for="password">密码</label>
+      <div class="field">
+        <input id="password" name="password" type="password" autocomplete="current-password"
+               placeholder="请输入密码" required>
+        <button id="reveal" class="reveal" type="button" aria-label="显示密码" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" />
+            <circle cx="12" cy="12" r="2.6" />
+          </svg>
+        </button>
+      </div>
+
+      <button id="submit" type="submit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 17l5-5-5-5" />
+          <path d="M15 12H3" />
+          <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3" />
+        </svg>
+        <span id="submit-label">登录</span>
+      </button>
+
+      <p id="error" class="error" role="alert" aria-live="polite" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 8v5M12 16.5h.01" />
+        </svg>
+        <span id="error-text"></span>
+      </p>
+    </form>
+
+    <p class="foot">账号由管理员在 <code>auth.json</code> 中配置，修改后需重启服务。</p>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var form = document.querySelector("form");
+      var usernameInput = document.getElementById("username");
+      var passwordInput = document.getElementById("password");
+      var nextInput = document.getElementById("next");
+      var submit = document.getElementById("submit");
+      var submitLabel = document.getElementById("submit-label");
+      var errorBox = document.getElementById("error");
+      var errorText = document.getElementById("error-text");
+
+      var MESSAGES = {
+        invalid_credentials: "账号或密码错误，请重试。",
+        login_rate_limited: "登录失败次数过多，请稍后再试。"
+      };
+
+      function showError(message) {
+        errorText.textContent = message;
+        errorBox.hidden = !message;
+      }
+
+      function safeNext(value) {
+        var target = String(value || "").trim();
+        if (!target || target.charAt(0) !== "/" || target.indexOf("//") === 0
+            || target.indexOf("\\") !== -1) {
+          return "/";
+        }
+        return target;
+      }
+
+      // ?next= 回填；?error= 直接展示（无 JS 提交失败后后端会带 error 跳回来）
+      nextInput.value = params.get("next") || "";
+      var code = params.get("error");
+      if (code && MESSAGES[code]) showError(MESSAGES[code]);
+
+      // 后端限流时会把登录页以 429 直接返回，这里尽量识别一下
+      try {
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (nav && nav.responseStatus === 429) showError(MESSAGES.login_rate_limited);
+      } catch (e) {}
+
+      document.getElementById("reveal").addEventListener("click", function () {
+        var revealed = passwordInput.type === "text";
+        passwordInput.type = revealed ? "password" : "text";
+        this.setAttribute("aria-pressed", String(!revealed));
+        this.setAttribute("aria-label", revealed ? "显示密码" : "隐藏密码");
+        passwordInput.focus();
+      });
+
+      document.getElementById("theme-toggle").addEventListener("click", function () {
+        var isDark = document.documentElement.classList.toggle("dark");
+        document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+        try { localStorage.setItem("juben-theme", isDark ? "dark" : "light"); } catch (e) {}
+      });
+
+      function setBusy(busy) {
+        submit.disabled = busy;
+        submitLabel.textContent = busy ? "登录中…" : "登录";
+      }
+
+      // 渐进增强：有 JS 时用 JSON 接口，能内联展示 401 / 429 / 网络错误；
+      // 没有 JS 时表单原生提交，后端 303 跳转，同样能用。
+      form.addEventListener("submit", function (event) {
+        if (!window.fetch) return;
+        event.preventDefault();
+        showError("");
+
+        var username = usernameInput.value.trim();
+        var password = passwordInput.value;
+        if (!username || !password) {
+          showError("请填写账号和密码。");
+          (username ? passwordInput : usernameInput).focus();
+          return;
+        }
+
+        setBusy(true);
+        fetch("/api/v1/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify({
+            username: username,
+            password: password,
+            next: nextInput.value || undefined
+          })
+        })
+          .then(function (response) {
+            if (response.ok) {
+              return response.json().catch(function () { return {}; }).then(function (data) {
+                var next = safeNext(data && data.next ? data.next : nextInput.value);
+                window.location.assign(next);
+              });
+            }
+            return response.json().catch(function () { return {}; }).then(function (body) {
+              var error = (body && body.error) || {};
+              if (response.status === 429) {
+                var retry = error.details && error.details.retry_after;
+                showError(retry
+                  ? "登录失败次数过多，请在 " + retry + " 秒后重试。"
+                  : MESSAGES.login_rate_limited);
+              } else if (response.status === 401) {
+                showError(MESSAGES.invalid_credentials);
+              } else {
+                showError(error.message || "登录失败，请稍后重试。");
+              }
+              setBusy(false);
+              passwordInput.select();
+            });
+          })
+          .catch(function () {
+            showError("无法连接本地服务，请确认后端已启动。");
+            setBusy(false);
+          });
+      });
+    }());
+  </script>
+</body>
+</html>
